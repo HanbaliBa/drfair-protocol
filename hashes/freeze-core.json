@@ -1,0 +1,51 @@
+{
+  "code_commit": "1907b53747980542a271875b7f81925ddc648833",
+  "container_sha256": "bb8d322415d40b5071024c15666527b59504c9216b817cd847877b5cb1b74b43",
+  "date": "2026-12-11",
+  "decisions": {
+    "G2": "passed on criterion (b); criterion (a) not met",
+    "H1": "confirmatory (the pre-specified margin-fallback condition was not met)",
+    "H6b": "estimation only (binding validation: error control held, interval coverage below the requirement); family B uses the pre-specified fallback graph; H7a and H7b keep their alpha",
+    "band_v": "<50",
+    "excluded_runs": [
+      "e7/ec4564b38742"
+    ]
+  },
+  "files": {
+    "DEVIATIONS.md": "56ac7066bad83874bd7d4b5361108228ebabc33be50ceb2eb02cf86486ba29dc",
+    "FREEZE_CORE.md": "c7b4ad9cd3e749760ad957a34f8ed4b3289572bc19375d3b4091994f30db1314",
+    "PROTOCOL.md": "7735212551bb7cd898148a3e0ee6c004ab4dd5160f4091097f709392671aac71"
+  },
+  "freeze_manifest_file_sha256": "0aabca7ebe64cf6b8b78522be9b2c5c21f3738affc5934d22ad67306da6cb429",
+  "freeze_record_sha256": "0aabca7ebe64cf6b8b78522be9b2c5c21f3738affc5934d22ad67306da6cb429",
+  "frozen": {
+    "files": 30209,
+    "runs": 55,
+    "selections": 41
+  },
+  "previous_tag": "protocol-v1",
+  "protocol_files": {
+    "protocol/DEVIATIONS.md": "56ac7066bad83874bd7d4b5361108228ebabc33be50ceb2eb02cf86486ba29dc",
+    "protocol/PROTOCOL.md": "7735212551bb7cd898148a3e0ee6c004ab4dd5160f4091097f709392671aac71",
+    "protocol/PROVENANCE.md": "33f5a3610106a9590282772befcf4171082a84bd9e4b58270bd0b923157c54dc",
+    "protocol/protocol.yaml": "2d8c43fb22a8534afe3b3b8f2b518d1c55beb6a6c049884740d2d03c5ae5544e"
+  },
+  "protocol_files_register_rows_appended_since_protocol_v1": {
+    "protocol/PROTOCOL.md": {
+      "protocol_v1_sha256": "e675e2875469e8b346a4d6eed2f464c72f9792daa5c766857d4626546368438a",
+      "row_dates": [
+        "2026-12-07",
+        "2026-12-10"
+      ],
+      "rows_added": 2
+    }
+  },
+  "protocol_files_unchanged_since_protocol_v1": [
+    "protocol/PROVENANCE.md",
+    "protocol/protocol.yaml"
+  ],
+  "sealed_ledger_sha256": "aca587a696ce406ba52652842e0108a39b44af445c447118617b970406760fbe",
+  "sealed_manifest_sha256": "c697382a53a1e5e4be1b4b3400fd0acdf002426721c12cc6c9687cb66c80aa25",
+  "sealed_prediction_files": 196,
+  "tag": "freeze-core"
+}
