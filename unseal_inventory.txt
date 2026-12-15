@@ -1,0 +1,27 @@
+# Unsealed core outputs at the time DEVIATIONS entry 9 was recorded (2026-12-15)
+# unseal_core manifest  sha256 48ac566ba0c4b149f3c7532d4e0df02efc3a2b2833981cbab5762d922fc33b7a  (20 files)
+# code commit of the unseal-core tag  3998c5dec1c1d7b3e8732d49f89c11f7d06b133e
+# Every file below was re-hashed when this list was written and matched the record.
+# No result value had been exported or displayed; only the key names and value types of the
+# H1, H7a, H7b and H6b result files had been printed (to design their export).
+# sha256  path (relative to the project directory)
+f485917323a6a0bb02882ea99135c1fee8f742f825c716fb3d7855519fb77598  results/core/B1/result.json
+ff982f6300c563b0ea2d01f60fca2f592d4bdd4091199ea82bc7ac21afb8c38f  results/core/D10/result.json
+3a8a7526fac1ba58438627d79a026c58be5a24294689dec7b9aa8055558f537a  results/core/H1/result.json
+f7155892785322ecc89428c674af48095e3879ed2e9b9c83cc26ab2eac20bd05  results/core/H6b/result.json
+e5f31a4c838597c3da1ed75a5f313824f4648a4b872460ad8430a7d335c51ca8  results/core/H7a/result.json
+01c9c4ea70863f7b94ccc87d412fbbf25f818c1845c6d272740a7c2a59b59619  results/core/H7b/result.json
+ebe991ec5b847d3c64f624e83f98568cbe07012dbdafb0c81203145e0da801bd  results/core/arm_A/result.json
+6cee41796dfd56b1fd719ce6a95d7f5d0fbab6ddd30beb6cbe4797fefb28f6c3  results/core/arm_C/result.json
+2080568ebbf9d4e5997e56268a559b0bf4fe5bad2e904f836a7dcf8917d93ea4  results/core/multiverse/result.json
+f89481fe00611a8533fefcb8e162986439e8bf13ebbd0b211df597980c7db0c6  results/core/option_b/result.json
+f98f7c01e4ddeaf3c5d7d53ab09d168963de4d6b9f5c68b377a5a30005bdc9a6  results/core/system/result.json
+cb4a7889dcdce2baaab0ac55d6ec6abaa7369ef9155bc6e55a7ed09b0e376e52  results/core/tabular/result.json
+bd135a896166b6564c7bf425eeaeb5d9a0cdaa5b13514b12c8242b5f078bdaa3  results/core/transport/result.json
+5b899f25187aeb260c6eeb76866d4c3a130767f13b4bd8b954a891ebbdf49507  unseal/core/u1a/b1.json
+f74548821e6c7974c330f313b82dd6c8f36d6a0b6f27f769ae3ebd037fe8b406  unseal/core/u1a/b1.json.meta.json
+3842438a30a7e2d477d28ba812e7aebe99a5c0e67deb890bd737c67de6abef5c  unseal/core/u1b/label_free.json
+fb134ce5df2214daa302f25b3caa3fbaef377888ebc83f5bd483b8a5e14f4936  unseal/core/u1b/label_free.json.meta.json
+bf543e23363c9bd3750df94d130f129049590747286fb27d020b2232663eb206  unseal/core/u1b/shift_weights.parquet
+e4d8c2cb283dd16a4acc0e1973d7b20ce819ba5c0a33c19dbcabf49ea0dbf9e9  unseal/core/u1b/shift_weights.parquet.meta.json
+eb90853078dc6078e4a582faca32fde67e5a1cad8cb700116fc0cb41dda64512  unseal/core/u1b/steps.json

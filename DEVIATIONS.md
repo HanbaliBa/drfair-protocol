@@ -13,3 +13,116 @@ entry.
 | 5 | 2026-11-14 | S5.1, D2, register row "Tabular benchmark (descriptive)" | Extends #1 to the tabular benchmark's learners, no change of a confirmatory analysis: the logistic regression with linear terms is the routed D2 model of #1 without splines; random forest (scikit-learn >= 1.4) and XGBoost use their native missing-value handling like LightGBM and CatBoost; SVM-RBF, k-NN and MLP, which need complete inputs, use training-fold median (age, duration) or mode (sex, insulin, hypertension) imputation with a missing indicator for each variable missing in the training fold, then standardisation with the training fold's mean and SD. Every learner gets the same predictors, never device; settings are fixed, not tuned. | #1 covered the S5.1 learners only; the register row names the imputation of SVM, k-NN and MLP as [impl] | Study lead (T3a request, 2026-11-14) | No (before the lock) |
 | 6 | 2026-11-30 | D7, §9 E7 | Implementation correction, no change of analysis: the driver's task lines wrote floats below 1e-2 with two significant digits, so the 50 E7 production members (25 out of fold, 5 refits, 20 E7b inner models) trained at lr 4.3e-4 instead of the selected 4.331943643138909e-4 (tuning trial 0); every other setting was exact, and the tuning trials themselves were exact. The quality step's run check refused these runs before calibration, so no downstream result was produced from them. The formatter now keeps every digit (drfair.drivers.common._fmt), prep refuses any task line whose run id differs from the one the later steps read, and production is retrained at the selected value (run 972b3db61de2). The rounded runs (ec4564b38742) are kept on the cluster and are not used for any reported result | Formatter bug found on 2026-11-30 (quality: 'unfinished members ... (of 50)'); the selected settings are pre-specified by the 1-SE rule (D7), so production must use them exactly | Study lead (2026-11-30) | No |
 | 7 | 2026-12-10 | §10 step 5 (freeze-core) | Administrative note, no change of analysis: run e7/ec4564b38742 (the 50 E7 production members trained at the rounded learning rate 4.3e-4, entry 6) is listed in freeze.exclude_runs, so it is not part of the freeze_core record and is never scored on a locked set. The frozen E7 runs are the primary image-only run 972b3db61de2 (with the shared quality model) and the I2 run c63978b4c89b | Entry 6 kept these runs on the cluster but never uses them; freezing them would seal predictions on B-TEST and M-ALL for models no result uses | Study lead (2026-12-10) | No |
+| 8 | 2026-12-14 | §4 E6 (declared step tabular_baselines), D2 | Implementation correction during U1b, after unsealing; descriptive step only, no change of a confirmatory analysis: the frozen D2 (routed) tabular models of feature set core4_htn (spline_lr) take hypertension as a fixed covariate, which was complete in B-DEV, so D2's routing by the four core variables did not cover it, and a locked-set patient without hypertension stopped the step (D2Error, job 8607700). Such a patient is now scored by the frozen core4 model of the same learner: D2's own rule (each patient gets the model of the variables observed) applied to hypertension. The number of patients so scored is reported per set (counts below 5 suppressed). No model is refitted or re-selected; the tree learners keep their native missing-value handling; every other declared step had already run and is unchanged (drfair.tabular.train_tabular.score_with_fallback) | Hypertension missingness on the locked sets was not anticipated when D2 routing was specified for B-DM; reporting the learner as not estimable would drop a pre-specified baseline, and a complete-case evaluation would compare learners on different patients | Study lead (2026-12-14) | No |
+| 9 | 2026-12-15 | §9 E10, E13, E14 (S11.1); D10 items 2-7; D11 (S9.3); S9.1, S9.4 | Scope correction recorded after `unseal-core` but before any core result was read: the unsealed outputs and their SHA-256 are listed in `protocol/unseal_inventory.txt`; no result value has been exported or displayed (only the key names and value types of the H1, H7a, H7b and H6b result files were printed, to design their export); this entry is pushed to the public protocol repository before H1 is opened. These pre-specified core analyses were not among the 13 declared U1b steps, so the unsealing guard, which checks the declared list, did not detect their absence. Rule applied: no new forward pass of an image model on locked-set images. Handling, fixed now: (a) computed from the sealed predictions and the frozen models, labelled "pre-specified, implemented after unsealing": equity (S9.4), shift attribution (S9.3), D10 items 2 and 4-7 for L1 (and for the frozen-embedding family where D10 defines them), and the L1 part of test-time missing-metadata robustness (S11.1); (b) on B-DEV only: E10 reliance (excess-encoding probes; I2 counterfactual changes) and D10 item 3 (complete-case nested likelihood-ratio tests); (c) not performed: S11.1 for I2 and reliance on the locked sets, because both need new image-model forward passes on locked images. The (a) analyses read locked labels and metadata in phase X through a new guard purpose `core_post`, allowed only for their modules and logged in `locked_access.log`; the extension track, if run later, is therefore developed after these reads and says so. Implementation choices not fixed by the protocol are listed in the appendix to this entry and are fixed before any locked-set run; each analysis is built and tested on synthetic and B-DEV data first, and writes to `results/core_post/`, never to the recorded `results/core/`. Claims are limited accordingly: the student's reduced demographic reliance rests on development-data evidence only. | Implementation gap found on 2026-12-15 while preparing the core reporting; deciding before any result is read keeps the choice independent of the outcomes | Study lead (2026-12-15) | Yes, secondary and exploratory results only: it adds the (a) results on locked sets; no family A or B result (plan §4) is changed |
+
+
+## Appendix to entry 9: implementation choices, fixed on 2026-12-15 before any locked-set run
+
+Revised on 2026-12-15, before this entry was published and before any locked-set run: probes fitted within each fold
+(E3, E4); items A4, A6, B3, C1, C2, C3, C6 and D2 made precise.
+
+Where a choice follows the plan, the section is given; "new" marks a choice the plan leaves open.
+
+**General**
+- G1 (new). Each analysis is code with unit tests on synthetic data, then runs on B-DEV out-of-fold data and is checked
+  there, before any locked-set run. Outputs go to `results/core_post/<analysis>/`; the 20 files of the `unseal_core`
+  record are never rewritten.
+- G2 (new). Locked-set inputs: sealed predictions (ledger hash checked), the frozen L1 and quality components, labels and
+  metadata through `DataAccess` with purpose `core_post` (phase X, logged). No image model runs on a locked image.
+- G3 (plan §4). Intervals are 95%. Exploratory and secondary analyses use 2,000 bootstrap resamples, patient-cluster
+  (super-patient group) resampling, stratified by outcome (and by level where stated). Counts below 5 follow the register
+  rows on aggregate tables and on the disclosure of pre-specified performance estimates.
+- G4 (new). Seed 42 for every random step not otherwise seeded.
+
+**A. Equity (S9.4, D11)**
+- A1 (plan §3.6, D11). Systems: the student, image-only and fusion systems at their frozen system thresholds (primary
+  operating point 0.90) on M-ALL, V_adq, any referral counting as referred; disease level (V_ref, frozen disease
+  thresholds) on B-TEST.
+- A2 (plan §4). Variables: age band (< 50 / 50-64 / >= 65), sex, duration (< 10 / >= 10 years), education tier
+  (low 1-2 / middle 3-4 / high 5-7), insurance, device. A patient missing a variable is left out of that variable only;
+  the number is reported.
+- A3 (plan §4). Per level: FNR among primary positives and FPR among primary negatives, Wilson 95% CI.
+- A4 (new). Sparse levels: a level with fewer than 10 positives (for FNR) or 10 negatives (for FPR) is merged with an
+  adjacent level for ordered variables (age band, duration, education tier), choosing, for a middle level, the adjacent
+  level with fewer positives (or negatives), and repeating until every level has at least 10; for unordered variables
+  (insurance, device) sparse levels are merged into "other". With fewer than two levels left, the variable is reported
+  as not estimable for that outcome.
+- A5 (plan §4 m-out-of-n; size new). Worst-group FNR (maximum over levels) and maximum gap (maximum minus minimum) per
+  variable: m-out-of-n bootstrap with m = ceil(n^0.8) per level, 2,000 resamples, stratified by level x outcome.
+  Sensitivity: m = n/2.
+- A6 (plan §4, D15; structure new). GEE, logistic link, fitted separately among positives (outcome: missed) and among
+  negatives (outcome: false positive); one model per variable, the variable categorical with the largest level as
+  reference; clusters are super-patient groups; independence working correlation; robust (sandwich) standard errors;
+  Wald test of the variable. Holm across the six variables within each set x system x outcome. If a variable's GEE
+  does not converge or shows separation (a level with no events), that variable is reported as not estimable for that
+  outcome.
+- A7 (D15; method new). Empirical-Bayes beta-binomial shrinkage of the level FNRs (method-of-moments prior per
+  variable), descriptive.
+- A8 (D11). Calibration intercept and slope of the deployed probability per age band, descriptive.
+
+**B. Shift attribution (S9.3, D11)**
+- B1 (D11). Contrast B-TEST -> M-ALL for the image-only, fusion and student models (deployed scores; V_ref).
+- B2 (D11). Factors: case mix P(Y) and metadata given label P(M|Y), M = the core four; residual = total minus both,
+  described as "unexplained by the measured variables".
+- B3 (new). B-TEST is reweighted towards M-ALL: P(Y) by the prevalence ratio; P(M|Y) by a density ratio from a logistic
+  classifier (B-TEST vs M-ALL) on the core four with missing indicators for duration and insulin, fitted within each
+  outcome, 5-fold cross-fitted; weights clipped at the 95th percentile and Kish n_eff reported (as D9). Overlap is
+  reported (the classifier's score distributions by set). A core variable absent, or recorded for under 5% of patients,
+  in either set is left out of the density ratio, and this is stated.
+- B4 (new). Shapley shares over the two factors, averaging both orders.
+- B5 (new). Metrics: AUROC, sensitivity and specificity at the frozen disease threshold (their P(Y) share is zero by
+  construction, and is reported as such), Brier score and calibration intercept.
+- B6 (new). Intervals: 2,000 resamples, each set resampled separately and stratified by outcome; the density-ratio
+  classifier is refitted in every resample.
+
+**C. D10 items 2-7**
+- C1 (D10 item 2; contrasts new). Leave-one-out contrasts (full model vs full minus v) and add-one-in contrasts ({v} vs
+  the empty subset) for each of the four variables, on M-ALL and B-TEST, for L1^ref and the frozen-embedding family:
+  paired DeLong for delta-AUROC, paired bootstrap (2,000) for delta-log-loss; Holm across the four variables within
+  set x family x contrast type. On locked sets the frozen-embedding family is included only if its locked-set
+  embeddings already exist and verify against their recorded hash (as U1b's D10 step used them); no embedding is
+  computed now, and otherwise C1 and C3 cover L1 only.
+- C2 (D10 item 3). B-DEV complete-case patients only: logistic regression of the outcome on the out-of-fold calibrated
+  image logit plus each variable, spline-coded with the knots of the final all-B-DEV L1 fit; likelihood-ratio tests
+  for adding each variable to the
+  image-only model and for dropping it from the full model; descriptive.
+- C3 (D10 item 4; settings new). Permutation importance: within a set, the observed values of a variable are permuted
+  among the patients who have it (missingness unchanged), 200 permutations; mean delta-AUROC and delta-log-loss with
+  their 2.5-97.5 percentiles over permutations. Counterfactual changes, applied only to patients with the variable
+  observed: sex flipped; insulin flipped; age +/- 10 years, bounded so that age stays within the B-DEV observed range
+  and at least the patient's duration; duration +/- 5 years, bounded to [0, age]. Reported: mean |delta p| and the
+  share of patients whose fusion-system decision (L1^adq, frozen threshold) changes. Model reliance only.
+- C4 (D10 item 5; form new). Effect modification: logistic regression of the outcome on z_p, v and z_p x v (age and
+  duration linear, sex and insulin binary), one variable at a time, complete cases, fitted separately on B-DEV
+  out-of-fold data, B-TEST and M-ALL; robust standard errors clustered by super-patient group; descriptive.
+- C5 (D10 item 6). Delta-AUROC of L1^ref over L1(empty) within insulin yes / no and within duration < 10 / >= 10 years, on
+  M-ALL and B-TEST, paired DeLong; a stratum with fewer than 10 positives or 10 negatives is not estimated.
+- C6 (D10 item 7; method new). Difference of each variable's Shapley contribution between M-ALL and B-TEST, unpaired
+  bootstrap (2,000), descriptive. Value function: AUROC of the frozen routed subset model for each subset of the core
+  four; exact Shapley over the 16 subsets.
+
+**D. Test-time missing-metadata robustness, L1 part (S11.1)**
+- D1 (S11.1). L1^ref (AUROC) and L1^adq (system FNR per age band at the frozen fusion threshold), on M-ALL and B-TEST.
+- D2 (S11.1 rates; mechanisms' form new). Masking rates 0, 25, 50 and 75%. MCAR: each core variable masked separately.
+  MAR: duration and insulin masked with odds rising by a factor of 2 per 10 years of age, intercept calibrated to the
+  rate. SES-patterned: duration and insulin masked twice as often in the lowest education tier, calibrated to the rate;
+  this mechanism applies to M-ALL only, because B-TEST has no education tier.
+- D3 (D2). Masked patients are routed to the subset model of their remaining variables; nothing is imputed.
+- D4 (new). 50 random masks per setting; mean and 2.5-97.5 percentiles over masks.
+
+**E. Reliance on B-DEV (E10, S9.1)**
+- E1 (D8). Models: image-only (run 972b3db61de2), the student S-MKD+HSIC (primary) and S-MKD; the frozen pretrained
+  backbone as a reference.
+- E2 (new). Embeddings: pooled penultimate backbone features from each outer fold's seed-1 model, for its own
+  out-of-fold patients, averaged over the patient's V_ref images; no patient is embedded by a model that trained on it.
+- E3 (new). Probes are fitted within each outer fold, on that fold model's own out-of-fold patients only: sex and
+  insulin by L2-penalised logistic regression (AUROC), age and duration by ridge regression (R^2), penalty chosen by
+  inner 5-fold CV within those patients over 9 log-spaced values from 1e-4 to 1e4; patients missing the attribute are
+  left out for it. The metric is averaged over the five folds. Embeddings from different fold models are never pooled
+  in one probe. The pretrained-backbone reference is probed the same way, fold by fold.
+- E4 (D8). Excess encoding = probe metric of the model minus that of the image-only model in the same fold, averaged
+  over folds; paired patient bootstrap (2,000) within folds, probes refitted in each resample, 95% CI.
+- E5 (D8, D10 item 4). I2 counterfactual changes on B-DEV: the I2 fold models (all five seeds, as for its out-of-fold
+  scores) score their own out-of-fold patients with the metadata changed as in C3; reported: mean |delta logit|, mean
+  |delta p|, and the share crossing I2's out-of-fold disease threshold at the 0.90 operating point.

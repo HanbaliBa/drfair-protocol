@@ -1,0 +1,28 @@
+{
+  "code_commit": "3998c5dec1c1d7b3e8732d49f89c11f7d06b133e",
+  "deviation_9_commit": "c13e12b0021a2b40d9a34006b65ad19e5143b169",
+  "files": {
+    "DEVIATIONS.md": "1949b53be4cac1a2d5142e7e3970441df442cdc99d7e2e33a7b520b5e456010a",
+    "UNSEAL_CORE.md": "92687e4d5ebefa1c1726a2bfab1889986733d4c2aa481b57ab851abcb40258d0",
+    "unseal_inventory.txt": "a9f45e2974a613a3ec3447125250bfbf85bc2d66107ba8459930757fd24ea4fd"
+  },
+  "freeze_record_sha256": "0aabca7ebe64cf6b8b78522be9b2c5c21f3738affc5934d22ad67306da6cb429",
+  "previous_tag": "freeze-core",
+  "protocol_files": {
+    "protocol/DEVIATIONS.md": "1949b53be4cac1a2d5142e7e3970441df442cdc99d7e2e33a7b520b5e456010a",
+    "protocol/PROTOCOL.md": "7735212551bb7cd898148a3e0ee6c004ab4dd5160f4091097f709392671aac71",
+    "protocol/PROVENANCE.md": "33f5a3610106a9590282772befcf4171082a84bd9e4b58270bd0b923157c54dc",
+    "protocol/protocol.yaml": "2d8c43fb22a8534afe3b3b8f2b518d1c55beb6a6c049884740d2d03c5ae5544e"
+  },
+  "protocol_files_unchanged_since_freeze_core": [
+    "protocol/PROTOCOL.md",
+    "protocol/PROVENANCE.md",
+    "protocol/protocol.yaml"
+  ],
+  "results_read_before_this_record": false,
+  "sealed_manifest_sha256": "c697382a53a1e5e4be1b4b3400fd0acdf002426721c12cc6c9687cb66c80aa25",
+  "tag": "unseal-core",
+  "u1a_manifest_sha256": "a834f4f42193f43c03a871b61322302c3f750ba1e61da9ce4a46917f42289059",
+  "unseal_core_files": 20,
+  "unseal_core_manifest_sha256": "48ac566ba0c4b149f3c7532d4e0df02efc3a2b2833981cbab5762d922fc33b7a"
+}
