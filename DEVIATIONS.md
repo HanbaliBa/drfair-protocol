@@ -126,3 +126,60 @@ Where a choice follows the plan, the section is given; "new" marks a choice the 
 - E5 (D8, D10 item 4). I2 counterfactual changes on B-DEV: the I2 fold models (all five seeds, as for its out-of-fold
   scores) score their own out-of-fold patients with the metadata changed as in C3; reported: mean |delta logit|, mean
   |delta p|, and the share crossing I2's out-of-fold disease threshold at the 0.90 operating point.
+
+## Entry 10 (recorded after the appendix to entry 9, so that this file stays append-only)
+
+| # | Date | Section | What changed | Why | Decided by | Affects locked results? |
+|---|---|---|---|---|---|---|
+| 10 | 2026-12-16 | Arm A (shift-weighted) and arm B1 operating points; D10 (reading of L1 and the tabular baselines); D2 imputation (sensitivity only) | Post hoc descriptive additions, declared on 2026-12-16 after the core secondary export (`reports/core/secondary.md`, SHA-256 `45cb7549f372ed38e39944fdedf712f04be43bfc22b9d85f671edd919812c7f1`) had been read, and before either addition was implemented or computed. Label: every entry 10 result is reported as "post hoc, declared after reading the core secondary export", distinct from entry 9's "pre-specified, implemented after unsealing". Rule applied: no new forward pass of an image model on locked-set images; only the sealed predictions, the frozen components, labels and metadata are used. Locked-set labels and metadata are read in phase X through the guard purpose `core_post` (logged in `locked_access.log`); outputs go to `results/core_post/e10_b1_cost/` and `results/core_post/e10_associations/`. (10.1) The cost of the arm B1 and arm A operating points: specificity and referral rate, with the frozen thresholds and an oracle reference as yardsticks. (10.2) The associations of the four core variables with referable DR, by dataset, without and with the frozen image-only logit. Methods and the wording of results are fixed in the appendix to this entry. | The secondary export reports coverage at the locally calibrated thresholds without its cost in specificity and referrals, and D10 attributes the fusion deficit on M-ALL to age and insulin in the model's reliance without showing how their associations with the outcome differ between datasets; both are needed to interpret results already read, and declaring them before computing them keeps their methods and wording independent of their values | Study lead (2026-12-16) | Yes, post hoc descriptive results only: no family A or B result (plan §4) and no entry 9 result is changed |
+
+
+## Appendix to entry 10: methods and wording, fixed on 2026-12-16 before anything was computed
+
+All entry 10 results are post hoc, declared after reading the core secondary export; every table and figure that shows
+one says "post hoc (DEVIATIONS entry 10)".
+
+**General**
+- K1. As entry 9 G1-G4: code with unit tests on synthetic data, then a run on B-DEV data checked there, before any
+  locked-set run; 95% intervals; seed 42 for every random step not otherwise seeded; counts below 5 follow the register
+  rows. No image model runs on a locked image.
+
+**10.1 Cost of the operating points**
+- L1. Thresholds. On M-TEST, per age band (< 50 / 50-64 / >= 65) and overall: (i) the B1.1 marginal and PAC thresholds,
+  student and image-only; (ii) the B1.3 marginal and PAC thresholds where PAC is available; (iii) the frozen primary
+  thresholds, as a reference; (iv) the oracle reference (L3). On M-ALL: the arm A shift-weighted thresholds; a
+  threshold of minus infinity is reported as "refers all patients in the band".
+- L2. Quantities. The number of positives and of negatives per band; specificity among primary negatives and the
+  referral rate (share of patients referred), each with a Wilson 95% CI; at model level (score at or above the
+  threshold, among assessable patients) and at system level (any referral, quality referrals included, as in the system
+  tables; for B1.3 with its local quality stage).
+- L3. Oracle reference: per band, the highest threshold at which sensitivity among that band's M-TEST positives is at
+  least 0.90; overall, one such threshold over all M-TEST positives. Labelled "oracle reference, chosen on test labels;
+  optimistic by construction". Not computed for a band with fewer than 10 positives on M-TEST, which is reported as
+  "not computed: fewer than 10 positives".
+- L4. Wording. No acceptability threshold is pre-specified. Results are described as "the cost of the coverage
+  guarantee", compared with the frozen thresholds and the oracle reference, and never called clinically acceptable or
+  unacceptable. Differences between thresholds are described, not tested.
+
+**10.2 Associations of the core variables with the outcome, by dataset**
+- M1. Data. B-DEV and M-ALL, one row per patient; outcome: the primary referable-DR label.
+- M2. Models, fitted separately in each dataset: (i) logistic regression of the outcome on the four core variables
+  jointly; (ii) the same plus the frozen image-only logit (B-DEV: the out-of-fold calibrated image logit, as in entry 9
+  C2; M-ALL: the sealed image-only prediction on the logit scale). Age per 10 years and duration per 5 years as linear
+  terms; sex and insulin binary. These are not L1's spline form. Standard errors robust, clustered by super-patient
+  group (as entry 9 C4). No model from this item is used for prediction.
+- M3. Missing data. Main analysis: complete cases, with the complete-case fraction (and the outcome prevalence among
+  complete cases and among all patients) reported per dataset. Sensitivity analysis: the D2 multiple imputation,
+  applied in each dataset, estimates combined by Rubin's rules.
+- M4. Between-dataset comparison: for each variable and model, the ratio of odds ratios (M-ALL over B-DEV) with a Wald
+  95% interval on the difference of log odds ratios, SE = sqrt(SE_M-ALL^2 + SE_B-DEV^2) (independent datasets).
+- M5. Multiplicity and wording. Four variables in two models give eight ratios; their intervals are unadjusted and
+  descriptive, and a single interval excluding 1 is not read as a finding on its own. Results are "associations",
+  never causal. An association is described as "different between datasets" only when the interval of its ratio of
+  odds ratios excludes 1, and always with the unadjusted caveat.
+- M6. Coding check, before interpretation: the definition, coding, units and observed range of age, sex, diabetes
+  duration and insulin use are compared between BRSET and mBRSET (documentation and data); any difference is reported
+  before the associations are interpreted, since a changed odds ratio may then reflect measurement rather than a
+  different relationship.
+- M7. This item complements entry 9 C2 (B-DEV, spline form, likelihood-ratio tests) and C4 (one variable at a time,
+  with its interaction with the image logit); it replaces neither.

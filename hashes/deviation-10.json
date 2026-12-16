@@ -1,0 +1,11 @@
+{
+  "deviation_10_commit": "362270f82d3a82c5c4e679d9284f1e721fe34f62",
+  "entry_10_results_computed_before_this_record": false,
+  "export_read_before_this_record": {
+    "reports/core/secondary.md": "45cb7549f372ed38e39944fdedf712f04be43bfc22b9d85f671edd919812c7f1"
+  },
+  "files": {
+    "DEVIATIONS.md": "d05949c4ef9399bc82a21d4aaaf6ce9da0303400bc628cacc0855c3c066e0435"
+  },
+  "record": "DEVIATIONS entry 10 (post hoc descriptive additions, declared before computing)"
+}
