@@ -183,3 +183,59 @@ one says "post hoc (DEVIATIONS entry 10)".
   different relationship.
 - M7. This item complements entry 9 C2 (B-DEV, spline form, likelihood-ratio tests) and C4 (one variable at a time,
   with its interaction with the image logit); it replaces neither.
+
+## Addendum to entry 10, recorded on 2026-12-18 after the coding check (M6) and before any locked entry-10 result was computed
+
+Recorded after reading only the coding check of M6 (`results/core_post/e10_associations/coding_check.json`, SHA-256
+`72d719bba9826acf004264967579293bd00425abb43b919b2cdeb64288ff0aad`; export `reports/core_post/e10_coding_check.csv`, SHA-256 `3f8e2afdb885a63b8f04241993f8278912275c5f5aec790be324b20ef372f18b`), which carries no outcome, and the B-DEV run of
+10.1 (development data). No locked result of 10.1 or 10.2 existed. Code: T9 and T9b, merged at `583f548`. Every result of
+entry 10 remains "post hoc, declared after reading the core secondary export".
+
+**N1. Open choices, and the scale of the image logit in model (ii).**
+- 10.1: `oracle_positives` = assessable (the positives B1's coverage and the frozen thresholds are defined on);
+  `partial_overall` = not_computed (an overall row over some bands is not the policy's overall).
+- 10.2, imputation: `mi_constant_auxiliary` = drop (the device indicator is constant on M-ALL, which the coding check
+  confirms); `mi_unsupported_patients` = exclude, with the count reported; `mi_interval` = rubin_t.
+- 10.2, the image logit (replaces M2's wording "the out-of-fold calibrated image logit" and settles `bdev_image_logit`
+  and `m_all_logit_scale`): model (ii) uses the **uncalibrated** patient image-only logit z_p (V_ref) in both datasets,
+  in B-DEV the out-of-fold z_p over the run's seeds (the input L1 was trained on), in M-ALL the sealed z_p. Reason: the
+  patient recalibrator is linear in the logit, p = sigma(a + b z_p) (`drfair.calibrate.recalibrate`). On M-ALL one
+  frozen map applies, which leaves the metadata odds ratios unchanged. On B-DEV the nested development calibration is a
+  different map for each outer fold (seed 1), which does not reduce to one linear map and could shift them. The
+  uncalibrated logit puts model (ii) on one scale in both datasets, the scale the fusion layer (L1, D10) and D2's
+  imputation use. Only the logit's own odds ratio depends on the scale; it is reported per unit of z_p. Entry 9 C2 is
+  not affected. Until T9c adds this option, `bdev_image_logit` stays null and 10.2 refuses to run.
+
+**N2. Referral rate (10.1, L2).** The share referred among the row's primary population (positives + negatives): at model
+level the assessable positives and negatives, at system level all positives and negatives, in U or not. Its denominator
+is positives + negatives. The all-patient referral rate is withheld from the export because, together with the exported
+rate, it would disclose a count below 5 (the indeterminate patients of a row); it is kept in the results on the cluster.
+The workload over everyone screened at the frozen thresholds is reported in the core system tables.
+
+**N3. Coding check (M6), reported before interpretation.**
+- Sex is coded oppositely at source (BRSET 1 = male, 2 = female; mBRSET 0 = female, 1 = male) and harmonised to F / M.
+- Diabetes duration is parsed from free text in BRSET and numeric in mBRSET; mBRSET age is top-coded at 90.
+- Age differs in distribution: 5th-95th percentiles 19-83 years in B-DEV, 41-79 years in M-ALL.
+- Duration and insulin are missing for 27% and 34% of B-DEV patients, and for about 1% of M-ALL patients.
+- Insulin use is 52% among observed B-DEV patients and 21% in M-ALL.
+- To be added to the coding check (T9c), before 10.2 is interpreted: the share of non-empty BRSET duration entries that
+  failed parsing (a missingness mechanism distinct from an empty field); and diabetes-type indicators outside the core
+  four: in B-DEV, the share with type 1 diabetes recorded in the free-text `comorbidities` field (a lower bound, since
+  free text is incomplete), overall and by age (< 41, 41-79, >= 80 years); in M-ALL, insulin crossed with oral
+  antidiabetic treatment (`oraltreatment_dm`, a type 2 proxy). Counts follow the suppression rules.
+
+**N4. Interpretation rule.** For age and insulin, a ratio of odds ratios whose interval excludes 1 is reported with the
+caveat that the age range, and plausibly the diabetes-type mix, differ between datasets (with the indicators of N3); it
+is not described as a different relationship.
+
+**N5. Common-age-range sensitivity analysis.** Models (i) and (ii), complete cases, refitted in both datasets restricted
+to ages 41-79 years (M-ALL's 5th-95th percentiles, taken from the coding check, which carries no outcome), with the
+ratios of odds ratios; the number of patients per dataset after the restriction is reported. Same wording rules (M5,
+N4); agreement or disagreement with the main analysis is described, not used to choose which result to lead with.
+Reading stated in advance: if the insulin log odds ratio of B-DEV restricted to 41-79 is closer to M-ALL's than the
+unrestricted B-DEV estimate is, this is described as consistent with the diabetes-type explanation; if not, as
+weakening it.
+
+**N6. Order.** 10.1 (`e10_b1_cost --locked`) may run once this addendum is published. 10.2 runs only after T9c has added
+N1's logit option, N3's indicators and N5, the coding check has been re-exported with N3's additions and read, and
+`bdev_image_logit` is set to the new option in a commit that cites this addendum.

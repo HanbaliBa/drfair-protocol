@@ -1,0 +1,12 @@
+{
+  "addendum_commit": "e62ed9d808df69b274235027995e7bddb5d3de59",
+  "files": {
+    "DEVIATIONS.md": "f36b610338d1ca4eab6211495f0543135d08e1014a9e947825c15583e934bb90"
+  },
+  "locked_entry_10_results_computed_before_this_record": false,
+  "read_before_this_record": {
+    "reports/core_post/e10_coding_check.csv": "3f8e2afdb885a63b8f04241993f8278912275c5f5aec790be324b20ef372f18b",
+    "results/core_post/e10_associations/coding_check.json": "72d719bba9826acf004264967579293bd00425abb43b919b2cdeb64288ff0aad"
+  },
+  "record": "Addendum to DEVIATIONS entry 10 (N1-N6), recorded after the coding check, before any locked entry-10 result"
+}
