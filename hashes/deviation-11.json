@@ -1,0 +1,11 @@
+{
+  "entry_commit": "4f88fe881f9ac99476f7d09677d8fdc5f24f31c3",
+  "exports_the_rule_was_declared_on": {
+    "reports/core_post/e10_coding_check.csv": "3f8e2afdb885a63b8f04241993f8278912275c5f5aec790be324b20ef372f18b",
+    "reports/core_post/e10_coding_check_v2.csv": "3f8e2afdb885a63b8f04241993f8278912275c5f5aec790be324b20ef372f18b"
+  },
+  "files": {
+    "DEVIATIONS.md": "e3843751db1c53293af68afc6aa4f0724775fcefdc6a74e7fbd0af42be5f0a31"
+  },
+  "record": "DEVIATIONS entry 11: disclosure register rows (a) zero count of a missing-value level, (b) missing-value levels outside the performance-estimate row; recorded before any export applies (a)"
+}
