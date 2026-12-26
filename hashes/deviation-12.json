@@ -1,0 +1,8 @@
+{
+  "entry_commit": "564cb0b6e73413db298c176d1964ed8db2a57cd9",
+  "files": {
+    "DEVIATIONS.md": "e66de3cf3fdde2567feeac88a62e03bd052c64387fcc9eb31836488f7e9f972c",
+    "configs/core_post/default.yaml": "3578f2c1c15cb503473d4b4fe49355efbff79d3fe2466c86ec0aeccd5d574c7b"
+  },
+  "record": "DEVIATIONS entries 12 (register row: pre-specified equity estimates of entry 9 on merged levels) and 13 (register row: exclusion counts of the patient flow; supersedes no earlier row), and the addendum to entry 9 (31 open choices declared before any entry-9 run)"
+}
