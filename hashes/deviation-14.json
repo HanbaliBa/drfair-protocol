@@ -1,0 +1,7 @@
+{
+  "entry_commit": "a433fc98b8f80e5d630f559f8348b74493e122e7",
+  "files": {
+    "DEVIATIONS.md": "df244a91f7e7338916139ee812d9f665355e8ea2bd12a6949a8940415990e94e"
+  },
+  "record": "DEVIATIONS entry 14: I2, the D8 teachers and the E2 I2 runs never received insulin (text lookup against pandas 2.2.3 output); age, sex and duration reach I2 with a negligible effect; frozen models kept; S2 read as two image models; no number changes"
+}
